@@ -3,6 +3,7 @@ package com.amjad.items.gui;
 import com.amjad.items.util.ItemsConfig;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
+import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -58,7 +59,7 @@ public class AmjadItemsScreen extends Screen {
             updateRecipeCount();
             b.setMessage(new LiteralText(recipeMode ? "ITEMS" : "RECIPES"));
         }));
-        addButton(new ButtonWidget(8, height - 28, 92, 20, new LiteralText("BACK"), b -> close()));
+        addButton(new ButtonWidget(8, height - 28, 92, 20, new LiteralText("BACK"), b -> closeScreen()));
         addButton(new ButtonWidget(106, height - 28, 118, 20, new LiteralText("CLEAR SEARCH"), b -> {
             search = "";
             scroll = 0;
@@ -95,6 +96,10 @@ public class AmjadItemsScreen extends Screen {
         for (Recipe<?> recipe : client.world.getRecipeManager().values()) {
             if (recipe.getOutput().getItem() == selected) recipeCount++;
         }
+    }
+
+    private void drawText(MatrixStack matrices, TextRenderer renderer, String value, int x, int y, int color) {
+        renderer.draw(matrices, value, (float) x, (float) y, color);
     }
 
     @Override
@@ -195,7 +200,7 @@ public class AmjadItemsScreen extends Screen {
             return true;
         }
         if (keyCode == 256) {
-            close();
+            closeScreen();
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
@@ -214,8 +219,7 @@ public class AmjadItemsScreen extends Screen {
         return super.charTyped(chr, modifiers);
     }
 
-    @Override
-    public void close() {
+    private void closeScreen() {
         ItemsConfig.save();
         if (client != null) client.openScreen(parent);
     }
