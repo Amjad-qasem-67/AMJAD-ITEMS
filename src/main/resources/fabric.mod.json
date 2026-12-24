@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "amjad_items",
+  "version": "${version}",
+  "name": "AMJAD ITEMS",
+  "description": "A searchable item encyclopedia and recipe explorer for Minecraft.",
+  "authors": ["AMJAD"],
+  "contact": { "sources": "https://github.com/Amjad-qasem-67/AMJAD-ITEMS" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.amjad.items.AmjadItems"] },
+  "depends": { "fabricloader": ">=0.12.12", "fabric": "*", "minecraft": "1.16.5", "java": ">=8" }
+}
